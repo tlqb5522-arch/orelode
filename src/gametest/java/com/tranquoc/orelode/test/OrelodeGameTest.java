@@ -1,7 +1,7 @@
-package com.tranquoc.deeplode.test;
+package com.tranquoc.orelode.test;
 
-import com.tranquoc.deeplode.RepeatPlacement;
-import com.tranquoc.deeplode.VeinVolume;
+import com.tranquoc.orelode.RepeatPlacement;
+import com.tranquoc.orelode.VeinVolume;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -11,7 +11,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.feature.AbstractOreFeature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-public class DeeplodeGameTest {
+public class OrelodeGameTest {
 	private static PlacedFeature placed(GameTestHelper helper, String id) {
 		return helper.getLevel().registryAccess().lookupOrThrow(Registries.PLACED_FEATURE).getValue(Identifier.withDefaultNamespace(id));
 	}

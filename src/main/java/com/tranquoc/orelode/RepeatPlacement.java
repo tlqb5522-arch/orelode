@@ -1,4 +1,4 @@
-package com.tranquoc.deeplode;
+package com.tranquoc.orelode;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
