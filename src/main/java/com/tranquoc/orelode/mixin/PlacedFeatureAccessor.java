@@ -1,4 +1,4 @@
-package com.tranquoc.deeplode.mixin;
+package com.tranquoc.orelode.mixin;
 
 import java.util.List;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -11,5 +11,5 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface PlacedFeatureAccessor {
 	@Mutable
 	@Accessor("placement")
-	void deeplode$setPlacement(List<PlacementModifier> placement);
+	void orelode$setPlacement(List<PlacementModifier> placement);
 }

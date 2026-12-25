@@ -1,4 +1,4 @@
-package com.tranquoc.deeplode.mixin;
+package com.tranquoc.orelode.mixin;
 
 import net.minecraft.world.level.levelgen.feature.AbstractOreFeature;
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,9 +9,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface AbstractOreFeatureAccessor {
 	@Mutable
 	@Accessor("size")
-	void deeplode$setSize(int size);
+	void orelode$setSize(int size);
 
 	@Mutable
 	@Accessor("discardChanceOnAirExposure")
-	void deeplode$setDiscardChance(float chance);
+	void orelode$setDiscardChance(float chance);
 }

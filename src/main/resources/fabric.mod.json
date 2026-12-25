@@ -1,17 +1,17 @@
 {
 	"schemaVersion": 1,
-	"id": "deeplode",
+	"id": "orelode",
 	"version": "${version}",
-	"name": "Deeplode",
+	"name": "Orelode",
 	"description": "Twice the ore, in much bigger veins. Total amount and vein size are set separately, per ore, for vanilla and modded ores. Quặng nhiều gấp đôi, gom thành mạch to; chỉnh riêng tổng lượng và cỡ mạch từng loại.",
 	"authors": ["AloneFriend"],
 	"license": "MIT",
-	"icon": "assets/deeplode/icon.png",
+	"icon": "assets/orelode/icon.png",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["com.tranquoc.deeplode.Deeplode"]
+		"main": ["com.tranquoc.orelode.Orelode"]
 	},
-	"mixins": ["deeplode.mixins.json"],
+	"mixins": ["orelode.mixins.json"],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~${minecraft_version}",

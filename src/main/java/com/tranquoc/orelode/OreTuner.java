@@ -1,7 +1,7 @@
-package com.tranquoc.deeplode;
+package com.tranquoc.orelode;
 
-import com.tranquoc.deeplode.mixin.AbstractOreFeatureAccessor;
-import com.tranquoc.deeplode.mixin.PlacedFeatureAccessor;
+import com.tranquoc.orelode.mixin.AbstractOreFeatureAccessor;
+import com.tranquoc.orelode.mixin.PlacedFeatureAccessor;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -34,12 +34,12 @@ public final class OreTuner {
 	private record Done(double volumeRatio) {}
 
 	public static void apply(RegistryAccess registries) {
-		DeeplodeConfig config = DeeplodeConfig.get();
+		OrelodeConfig config = OrelodeConfig.get();
 		Map<AbstractOreFeature, Done> done = new IdentityHashMap<>(); // một kiểu mạch có thể dùng cho nhiều tầng
 		Map<String, Integer> summary = new TreeMap<>();
 		for (PlacedFeature placed : registries.lookupOrThrow(Registries.PLACED_FEATURE)) {
 			if (placed.placement().stream().anyMatch(RepeatPlacement.class::isInstance)) {
-				continue; // đã chỉnh (hoặc gói dữ liệu tự dùng deeplode:repeat)
+				continue; // đã chỉnh (hoặc gói dữ liệu tự dùng orelode:repeat)
 			}
 			// Quặng trong hang băng gồm hai phần: vỏ đá rồi tới quặng bên trong. Vỏ đá phải to theo.
 			List<AbstractOreFeature> parts = placed.getFeatures().map(h -> h.value())
@@ -57,11 +57,11 @@ public final class OreTuner {
 			}
 			double factor = config.amount(ore) * done.get(main).volumeRatio();
 			if (Math.abs(factor - 1.0) > 0.001) {
-				((PlacedFeatureAccessor) (Object) placed).deeplode$setPlacement(withRepeat(placed.placement(), (float) factor));
+				((PlacedFeatureAccessor) (Object) placed).orelode$setPlacement(withRepeat(placed.placement(), (float) factor));
 			}
 			summary.merge(ore, 1, Integer::sum);
 		}
-		Deeplode.LOGGER.info("Tuned ore generation (x{} amount, x{} vein size): {}", config.amount, config.veinSize, summary);
+		Orelode.LOGGER.info("Tuned ore generation (x{} amount, x{} vein size): {}", config.amount, config.veinSize, summary);
 	}
 
 	private static Done resize(AbstractOreFeature feature, double scale, double hide) {
@@ -70,10 +70,10 @@ public final class OreTuner {
 		boolean scattered = feature instanceof ScatteredOreFeature;
 		AbstractOreFeatureAccessor access = (AbstractOreFeatureAccessor) feature;
 		if (size != old) {
-			access.deeplode$setSize(size);
+			access.orelode$setSize(size);
 		}
 		if (hide < 1.0) {
-			access.deeplode$setDiscardChance((float) (feature.discardChanceOnAirExposure() * hide));
+			access.orelode$setDiscardChance((float) (feature.discardChanceOnAirExposure() * hide));
 		}
 		double after = VeinVolume.of(size, scattered);
 		return new Done(after <= 0.0 ? 1.0 : VeinVolume.of(old, scattered) / after);

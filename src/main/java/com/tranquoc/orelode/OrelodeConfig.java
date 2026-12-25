@@ -1,4 +1,4 @@
-package com.tranquoc.deeplode;
+package com.tranquoc.orelode;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -13,10 +13,10 @@ import java.util.List;
 import java.util.Map;
 import net.fabricmc.loader.api.FabricLoader;
 
-// config/deeplode.json — sửa xong vào lại thế giới (hoặc khởi động lại server) là có tác dụng với vùng đất mới.
-public class DeeplodeConfig {
+// config/orelode.json — sửa xong vào lại thế giới (hoặc khởi động lại server) là có tác dụng với vùng đất mới.
+public class OrelodeConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static DeeplodeConfig instance = new DeeplodeConfig();
+	private static OrelodeConfig instance = new OrelodeConfig();
 
 	// Tổng lượng quặng so với bản gốc: 2 là gấp đôi, 4 là gấp bốn, 1 là như gốc.
 	public double amount = 2.0;
@@ -45,14 +45,14 @@ public class DeeplodeConfig {
 		}
 	}
 
-	public DeeplodeConfig() {
+	public OrelodeConfig() {
 		ores.put("coal", new Ore(null, 1.5, null));   // bản gốc đã to sẵn
 		ores.put("quartz", new Ore(null, 1.5, null));
 		ores.put("diamond", new Ore(null, null, 0.6));
 		ores.put("ancient_debris", new Ore(null, null, 0.6));
 	}
 
-	public static DeeplodeConfig get() {
+	public static OrelodeConfig get() {
 		return instance;
 	}
 
@@ -76,16 +76,24 @@ public class DeeplodeConfig {
 	}
 
 	public static void load() {
-		Path file = FabricLoader.getInstance().getConfigDir().resolve("deeplode.json");
-		DeeplodeConfig next = new DeeplodeConfig();
+		Path file = FabricLoader.getInstance().getConfigDir().resolve("orelode.json");
+		Path old = file.resolveSibling("deeplode.json"); // tên cũ của mod: giữ lại thiết lập đã chỉnh
+		if (Files.exists(old) && !Files.exists(file)) {
+			try {
+				Files.move(old, file);
+			} catch (IOException e) {
+				Orelode.LOGGER.warn("Could not rename {}", old, e);
+			}
+		}
+		OrelodeConfig next = new OrelodeConfig();
 		if (Files.exists(file)) {
 			try (Reader reader = Files.newBufferedReader(file)) {
-				DeeplodeConfig read = GSON.fromJson(reader, DeeplodeConfig.class);
+				OrelodeConfig read = GSON.fromJson(reader, OrelodeConfig.class);
 				if (read != null) {
 					next = read;
 				}
 			} catch (IOException | RuntimeException e) {
-				Deeplode.LOGGER.warn("Could not read {}, using defaults (file left untouched)", file, e);
+				Orelode.LOGGER.warn("Could not read {}, using defaults (file left untouched)", file, e);
 				instance = next;
 				return;
 			}
@@ -100,7 +108,7 @@ public class DeeplodeConfig {
 		try (Writer writer = Files.newBufferedWriter(file)) {
 			GSON.toJson(next, writer); // ghi lại để có đủ mục mới
 		} catch (IOException e) {
-			Deeplode.LOGGER.warn("Could not write {}", file, e);
+			Orelode.LOGGER.warn("Could not write {}", file, e);
 		}
 	}
 }

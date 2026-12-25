@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "com.tranquoc.deeplode.mixin",
+	"package": "com.tranquoc.orelode.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": ["AbstractOreFeatureAccessor", "PlacedFeatureAccessor"],
 	"injectors": { "defaultRequire": 1 }
