@@ -27,6 +27,9 @@ public class OrelodeGameTest {
 		helper.assertTrue(vein.size() == 18, "Iron vein 9 -> 18, got " + vein.size());
 		double total = repeat(iron) * VeinVolume.of(18, false) / VeinVolume.of(9, false);
 		helper.assertTrue(Math.abs(total - 2.0) < 0.01, "Twice the iron, got " + total);
+		AbstractOreFeature copper = (AbstractOreFeature) placed(helper, "ore_copper").feature().value();
+		double copperTotal = repeat(placed(helper, "ore_copper")) * VeinVolume.of(copper.size(), false) / VeinVolume.of(copper.size() / 2, false);
+		helper.assertTrue(Math.abs(copperTotal - 1.0) < 0.01, "As much copper as vanilla, got " + copperTotal);
 		helper.assertTrue(repeat(placed(helper, "ore_dirt")) == 0.0, "Dirt is not an ore");
 		AbstractOreFeature diamond = (AbstractOreFeature) placed(helper, "ore_diamond_buried").feature().value();
 		helper.assertTrue(Math.abs(diamond.discardChanceOnAirExposure() - 0.6F) < 0.001F, "Buried diamonds show a little more");

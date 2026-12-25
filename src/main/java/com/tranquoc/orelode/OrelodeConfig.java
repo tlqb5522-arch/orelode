@@ -27,6 +27,8 @@ public class OrelodeConfig {
 	public Map<String, Ore> ores = new LinkedHashMap<>();
 	// Id khối quặng không đụng tới.
 	public List<String> skip = new ArrayList<>();
+	// Phiên bản file cấu hình (mod tự ghi, đừng sửa).
+	public int configVersion = 0;
 
 	public static class Ore {
 		public Double amount;
@@ -47,6 +49,7 @@ public class OrelodeConfig {
 
 	public OrelodeConfig() {
 		ores.put("coal", new Ore(null, 1.5, null));   // bản gốc đã to sẵn
+		ores.put("copper", new Ore(1.0, null, null)); // bản gốc đã dễ tìm: tổng như gốc, chỉ gom thành mạch to
 		ores.put("quartz", new Ore(null, 1.5, null));
 		ores.put("diamond", new Ore(null, null, 0.6));
 		ores.put("ancient_debris", new Ore(null, null, 0.6));
@@ -103,6 +106,10 @@ public class OrelodeConfig {
 		}
 		if (next.skip == null) {
 			next.skip = new ArrayList<>();
+		}
+		if (next.configVersion < 2) {
+			next.ores.putIfAbsent("copper", new Ore(1.0, null, null)); // file cấu hình cũ chưa có mức riêng cho Đồng
+			next.configVersion = 2;
 		}
 		instance = next;
 		try (Writer writer = Files.newBufferedWriter(file)) {
